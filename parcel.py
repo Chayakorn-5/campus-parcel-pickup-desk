@@ -34,6 +34,14 @@ class Parcel:
         ValueError: tracking_id and owner must be nonempty strings
         """
         # TODO: validate inputs; initialize _tracking_id, _owner, _collected.
+        self._tracking_id = ""
+        self.tracking_id = tracking_id.strip
+        self.owner = ""
+        self._owner = owner.strip
+        self._collected = False
+        if tracking_id or owner == '':
+            raise ValueError("tracking_id and owner must be nonempty strings")
+        
         raise NotImplementedError('TODO: Parcel.__init__')
 
     @property
@@ -44,6 +52,7 @@ class Parcel:
         'PK-2'
         """
         # TODO
+        return self._tracking_id.strip
         raise NotImplementedError('TODO: Parcel.tracking_id')
 
     @property
@@ -54,6 +63,7 @@ class Parcel:
         'Nok'
         """
         # TODO
+        return self._owner
         raise NotImplementedError('TODO: Parcel.owner')
 
     @property
@@ -68,6 +78,10 @@ class Parcel:
         True
         """
         # TODO
+        if self._collected == False:
+            return False
+        else:
+            return True
         raise NotImplementedError('TODO: Parcel.collected')
 
     def mark_collected(self) -> None:
@@ -83,6 +97,10 @@ class Parcel:
         ValueError: parcel already collected
         """
         # TODO
+        if self._collected == False:
+            self._collected = True
+        else:
+            raise ValueError("parcel already collected")
         raise NotImplementedError('TODO: Parcel.mark_collected')
 
     def __str__(self) -> str:
@@ -96,4 +114,8 @@ class Parcel:
         'PK-2 | Nok | collected'
         """
         # TODO
+        if self.collected == False:
+            return f"{self._tracking_id} | {self._owner} | pending"
+        else:
+            return f"{self._tracking_id} | {self._owner} | collected"
         raise NotImplementedError('TODO: Parcel.__str__')
